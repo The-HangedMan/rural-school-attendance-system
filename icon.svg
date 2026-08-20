@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="88" fill="#F4EBDA"/>
+  <g opacity="0.9">
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(0.0 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(22.5 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(45.0 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(67.5 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(90.0 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(112.5 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(135.0 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(157.5 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(180.0 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(202.5 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(225.0 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(247.5 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(270.0 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(292.5 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(315.0 256 256)"/>
+  <rect x="246" y="60" width="20" height="80" rx="6" fill="#2F6F6D" transform="rotate(337.5 256 256)"/>
+  </g>
+  <circle cx="256" cy="256" r="158" fill="#E8A33D" stroke="#2F6F6D" stroke-width="14"/>
+  <circle cx="256" cy="256" r="130" fill="none" stroke="#F4EBDA" stroke-width="4"/>
+  <rect x="196" y="196" width="120" height="140" rx="12" fill="#F4EBDA" stroke="#3A2A1E" stroke-width="9"/>
+  <rect x="230" y="184" width="52" height="24" rx="8" fill="#2F6F6D" stroke="#3A2A1E" stroke-width="7"/>
+  <path d="M218 268 L246 296 L296 236" fill="none" stroke="#3A2A1E" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

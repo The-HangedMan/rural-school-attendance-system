@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Attendance Terminal — Engineering College</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#101828">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="led"></span>
+      <span class="brand-text">Attendance Terminal</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="theme-toggle" id="aboutBtn" aria-label="About this app" title="About">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+
+  <section class="hero">
+    <div class="eyebrow" id="instituteName">Govt. Engineering College</div>
+    <h1>Daily Attendance Register</h1>
+    <div class="sub">Switch departments and years below. Records save on this device.</div>
+    <div class="terminal-switcher">
+      <div class="field">
+        <label>Department</label>
+        <select id="terminalSelect"></select>
+      </div>
+      <div class="field">
+        <label>Year</label>
+        <select id="yearSelect"></select>
+      </div>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="today">Today</button>
+    <button class="tab" data-tab="directory">Directory</button>
+    <button class="tab" data-tab="atrisk">At Risk</button>
+    <button class="tab" data-tab="history">History</button>
+    <button class="tab" data-tab="manage">Manage</button>
+  </div>
+
+  <div class="panel active" id="panel-today">
+    <div class="print-header" id="printHeader"></div>
+    <div class="controls">
+      <div class="field">
+        <label>Section</label>
+        <select id="sectionSelect"></select>
+      </div>
+      <div class="field">
+        <label>Branch</label>
+        <select id="branchSelect"></select>
+      </div>
+      <div class="field">
+        <label>Date</label>
+        <input type="date" id="dateInput" />
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="field search-field">
+        <label>Search</label>
+        <input type="text" id="searchInput" placeholder="Search by name or roll number…" />
+      </div>
+    </div>
+
+    <div class="bulk-actions">
+      <button class="bulk-btn present" id="bulkAllPresent">Mark all Present</button>
+      <button class="bulk-btn absent" id="bulkRestAbsent">Mark rest Absent</button>
+      <button class="bulk-btn clear" id="bulkClear">Clear all</button>
+    </div>
+
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 of 0 marked</div>
+
+    <div class="stats-row">
+      <div class="stat-card total">
+        <div class="stat-label">Total</div>
+        <div class="stat-value" id="cTotal">0</div>
+      </div>
+      <div class="stat-card present">
+        <div class="stat-label">Present</div>
+        <div class="stat-value" id="cPresent">0</div>
+      </div>
+      <div class="stat-card absent">
+        <div class="stat-label">Absent</div>
+        <div class="stat-value" id="cAbsent">0</div>
+      </div>
+      <div class="stat-card medical">
+        <div class="stat-label">Medical Leave</div>
+        <div class="stat-value" id="cMedical">0</div>
+      </div>
+    </div>
+
+    <div class="register" id="registerList"></div>
+
+    <div class="stamp-complete" id="stampComplete">Register&nbsp;Complete</div>
+
+    <div class="action-row">
+      <button class="save-btn" id="saveBtn">Save today's register</button>
+      <button class="export-btn" id="exportBtn" title="Download this register as CSV">Export CSV</button>
+      <button class="export-btn" id="importBtn" title="Re-upload a previously exported CSV">Import CSV</button>
+      <input type="file" id="importFile" accept=".csv" style="display:none;" />
+    </div>
+    <div class="action-row">
+      <button class="export-btn" id="exportExcelBtn" title="Download this register as an Excel file">Export Excel</button>
+      <button class="export-btn" id="importExcelBtn" title="Upload attendance from an Excel file">Import Excel</button>
+      <button class="export-btn" id="printBtn" title="Print this register">Print</button>
+      <input type="file" id="importExcelFile" accept=".xlsx,.xls" style="display:none;" />
+    </div>
+    <div class="shortcut-hint">Focus a row and press <kbd>P</kbd> <kbd>A</kbd> <kbd>M</kbd> to mark it · press <kbd>?</kbd> for all shortcuts</div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <div class="panel" id="panel-directory">
+    <div class="controls">
+      <div class="field">
+        <label>Section</label>
+        <select id="dirSectionSelect"></select>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Branch strength</div>
+      <div id="branchChart"></div>
+    </div>
+    <div id="directoryList"></div>
+  </div>
+
+  <div class="panel" id="panel-atrisk">
+    <div class="controls">
+      <div class="field">
+        <label>Section</label>
+        <select id="riskSectionSelect"></select>
+      </div>
+      <div class="field">
+        <label>Threshold</label>
+        <select id="riskThreshold">
+          <option value="75">Below 75%</option>
+          <option value="65">Below 65%</option>
+          <option value="50">Below 50%</option>
+        </select>
+      </div>
+    </div>
+    <div id="atRiskList"></div>
+  </div>
+
+  <div class="panel" id="panel-history">
+    <div id="historyList"></div>
+  </div>
+
+  <div class="panel" id="panel-manage">
+    <div class="manage-section">
+      <div class="manage-section-title">Institute name</div>
+      <div class="manage-row">
+        <input type="text" id="instituteInput" placeholder="Institute name" />
+        <button class="mini-btn primary" id="saveInstituteBtn">Save</button>
+      </div>
+    </div>
+
+    <div class="manage-section">
+      <div class="manage-section-title">Backup & restore</div>
+      <div class="manage-hint" style="display:block; margin-bottom: 14px;">Everything lives only in this browser. Download a backup regularly — restoring replaces all current data.</div>
+      <div class="manage-row">
+        <button class="mini-btn primary" id="downloadBackupBtn">Download full backup</button>
+        <button class="mini-btn danger" id="restoreBackupBtn">Restore from backup</button>
+        <input type="file" id="restoreBackupFile" accept=".json" style="display:none;" />
+      </div>
+    </div>
+
+    <div class="manage-section">
+      <div class="manage-section-title">Theme colors</div>
+      <div class="manage-hint" style="display:block; margin-bottom: 14px;">Pick any colors you like — changes apply instantly and are saved on this device. These override both light and dark mode.</div>
+      <div class="theme-grid" id="themeGrid"></div>
+      <div class="manage-row">
+        <button class="mini-btn danger" id="resetThemeBtn">Reset to default colors</button>
+      </div>
+    </div>
+
+    <div class="manage-section">
+      <div class="manage-section-title">Departments</div>
+      <div id="deptList"></div>
+      <div class="manage-row">
+        <input type="text" id="newDeptName" placeholder="New department name (e.g. MCA)" />
+        <button class="mini-btn primary" id="addDeptBtn">Add department</button>
+      </div>
+    </div>
+
+    <div class="manage-section" id="deptDetailSection" style="display:none;">
+      <div class="manage-section-title" id="deptDetailTitle"></div>
+
+      <div class="manage-subsection">
+        <div class="manage-subsection-title">Branches <span class="manage-hint">(optional — leave empty if this department doesn't need them)</span></div>
+        <div id="branchTagList" class="tag-list"></div>
+        <div class="manage-row">
+          <input type="text" id="newBranchName" placeholder="Branch code (e.g. CSE)" />
+          <button class="mini-btn" id="addBranchBtn">Add branch</button>
+        </div>
+      </div>
+
+      <div class="manage-subsection">
+        <div class="manage-subsection-title">Years</div>
+        <div id="yearList"></div>
+        <div class="manage-row">
+          <input type="text" id="newYearName" placeholder="New year name (e.g. 2nd Year)" />
+          <button class="mini-btn primary" id="addYearBtn">Add year</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="manage-section" id="yearDetailSection" style="display:none;">
+      <div class="manage-section-title" id="yearDetailTitle"></div>
+      <div class="manage-subsection-title">Sections</div>
+      <div id="sectionList"></div>
+      <div class="manage-row">
+        <input type="text" id="newSectionName" placeholder="New section name (e.g. C)" />
+        <button class="mini-btn primary" id="addSectionBtn">Add section</button>
+      </div>
+    </div>
+
+    <div class="manage-section" id="sectionDetailSection" style="display:none;">
+      <div class="manage-section-title" id="sectionDetailTitle"></div>
+      <div id="studentManageList"></div>
+      <div class="manage-row student-add-row">
+        <input type="text" id="newStudentRoll" placeholder="Roll no." />
+        <input type="text" id="newStudentName" placeholder="Student name" />
+        <select id="newStudentBranch"></select>
+        <button class="mini-btn primary" id="addStudentBtn">Add student</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="app-footer">Built by [Your Name] · [your.email@example.com]</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<div class="snackbar" id="snackbar">
+  <span id="snackbarMsg"></span>
+  <button id="snackbarUndo">Undo</button>
+</div>
+
+<script src="app-data.js"></script>
+<script src="project.js"></script>
+</body>
+</html>

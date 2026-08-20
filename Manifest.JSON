@@ -1,0 +1,16 @@
+{
+  "name": "Attendance Terminal — Engineering College",
+  "short_name": "AttendTerminal",
+  "start_url": "./project.html",
+  "display": "standalone",
+  "background_color": "#F2F4F7",
+  "theme_color": "#101828",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
